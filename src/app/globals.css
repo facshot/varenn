@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/*
+ * VARENN design tokens. Mirrors src/config/brand.ts → palette.
+ * carbon #171717 · bone #F7F6F2 · cement #B8B8B8 · sand #D8CDBE · olive #555D4C
+ */
+@theme {
+  --color-carbon: #171717;
+  --color-bone: #f7f6f2;
+  --color-cement: #b8b8b8;
+  --color-sand: #d8cdbe;
+  --color-olive: #555d4c;
+  --color-ink-soft: #5c5b57;
+  --color-line: #e2e0da;
+  --color-stone: #ecebe6;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --text-display: clamp(3.4rem, 11.5vw, 13rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.045em;
+}
+
+:root {
+  color-scheme: light;
+  --nav-h: 64px;
+}
+
+html {
+  background: var(--color-bone);
+  color: var(--color-carbon);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-carbon);
+  color: var(--color-bone);
+}
+
+:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* mono micro-labels used across the editorial layout */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+/* underline that draws in from the left on hover */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-out-expo);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* scroll-down indicator */
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(220%); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* footer wordmark — letters rack in/out of focus, light sweeps across */
+.wordmark-ghost {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-bone) 9%, transparent);
+}
+.wordmark-letter {
+  display: inline-block;
+  color: color-mix(in srgb, var(--color-bone) 11%, transparent);
+  opacity: 0;
+  filter: blur(28px);
+  animation: wordmark-focus 9s cubic-bezier(0.22, 1, 0.36, 1) infinite both paused;
+  will-change: filter, opacity, transform;
+}
+.wordmark-sheen {
+  color: transparent;
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    color-mix(in srgb, var(--color-bone) 22%, transparent) 50%,
+    transparent 60%
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: wordmark-sheen 9s ease-in-out infinite paused;
+}
+.wordmark[data-playing="true"] .wordmark-letter,
+.wordmark[data-playing="true"] .wordmark-sheen {
+  animation-play-state: running;
+}
+@keyframes wordmark-focus {
+  0% { opacity: 0; filter: blur(28px); transform: scale(1.08) translateY(4%); }
+  16% { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); }
+  58% { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); }
+  78% { opacity: 0; filter: blur(18px); transform: scale(0.97) translateY(-2%); }
+  100% { opacity: 0; filter: blur(28px); transform: scale(1.08) translateY(4%); }
+}
+@keyframes wordmark-sheen {
+  0%, 18% { background-position: 100% 0; }
+  58%, 100% { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-letter,
+  .wordmark-sheen {
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+  }
+  .wordmark-sheen {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
