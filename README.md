@@ -1,5 +1,7 @@
 # VARENN — Fashion Commerce Experience
 
+**▶ Demo en vivo:** https://varenn-six.vercel.app
+
 Demo funcional de una tienda de indumentaria de alta gama: comercio electrónico, diseño editorial, video cinematográfico interactivo y cambio de color de prendas sobre video. La marca **VARENN** es provisional y se reemplaza desde un archivo central.
 
 **Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger · Motion · Zustand · Lucide · HTML5 Video · WebGL (solo para el recolor de prendas) · Playwright.
